@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miko Store | Jasa Roblox Terlengkap</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Plus+Jakarta+Sans:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #00f2ff; 
+            --secondary: #7000ff; 
+            --accent: #ff00c8; 
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+            --text-dim: #b0b0b0;
+            --primary-glow: rgba(0, 242, 255, 0.4);
+            --sidebar-width: 260px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-dark); 
+            color: var(--text-main); 
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND --- */
+        .video-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2; pointer-events: none; overflow: hidden;
+        }
+        .video-bg iframe {
+            position: absolute; top: 50%; left: 50%;
+            width: 100vw; height: 56.25vw;
+            min-height: 100vh; min-width: 177.77vh;
+            transform: translate(-50%, -50%) scale(1.15);
+            filter: brightness(0.2) contrast(1.1);
+        }
+        .vignette {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 10%, rgba(0,0,0,0.9) 100%);
+            z-index: -1;
+        }
+
+        /* --- NAVIGASI --- */
+        .top-nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 75px;
+            display: flex; align-items: center; padding: 0 25px;
+            background: rgba(5, 5, 5, 0.85); backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border); z-index: 3000;
+        }
+
+        .nav-toggle {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none; border-radius: 14px;
+            color: white; font-size: 1.4rem; cursor: pointer;
+            box-shadow: 0 0 20px var(--primary-glow);
+            margin-right: 20px; display: flex; align-items: center; justify-content: center;
+        }
+
+        .brand-logo {
+            font-family: 'Orbitron'; font-weight: 900; font-size: 1.6rem;
+            letter-spacing: 3px; color: var(--primary);
+            text-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .sidebar {
+            position: fixed; left: -300px; top: 0; width: var(--sidebar-width); height: 100%;
+            background: rgba(8, 8, 8, 0.98); backdrop-filter: blur(35px);
+            border-right: 2px solid var(--primary);
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2500; padding-top: 100px;
+        }
+        .sidebar.open { left: 0; }
+
+        .sidebar-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 2400; display: none;
+        }
+        .sidebar-overlay.show { display: block; }
+
+        .nav-item {
+            display: flex; align-items: center; padding: 18px 25px;
+            color: var(--text-dim); text-decoration: none; font-family: 'Orbitron';
+            font-size: 0.85rem; gap: 15px; transition: 0.3s;
+            margin: 5px 15px; border-radius: 12px;
+        }
+        .nav-item:hover, .nav-item.active { 
+            color: var(--primary); background: rgba(0, 242, 255, 0.1);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        /* PEMBATAS MENU KEREN */
+        .nav-divider {
+            height: 1px;
+            margin: 10px 30px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0.3;
+        }
+
+        /* --- CONTENT --- */
+        .container { padding: 110px 20px 50px; max-width: 1200px; margin: 0 auto; }
+        
+        section { display: none; flex-direction: column; align-items: center; min-height: 80vh; }
+        section.active { display: flex; animation: fadeInUp 0.6s ease; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .section-title {
+            font-family: 'Orbitron'; font-size: 2.5rem; font-weight: 900;
+            color: var(--primary); margin-bottom: 50px; text-transform: uppercase;
+            text-shadow: 0 0 10px var(--primary-glow); text-align: center;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border);
+            border-radius: 28px; padding: 40px; backdrop-filter: blur(25px); width: 100%;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; width: 100%; }
+
+        /* --- CARDS --- */
+        .card-item {
+            background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border);
+            padding: 30px 20px; border-radius: 22px; text-align: center; transition: 0.4s;
+        }
+        .card-item:hover { border-color: var(--primary); transform: translateY(-10px); background: rgba(0, 242, 255, 0.05); }
+
+        .price-tag { color: var(--primary); font-family: 'Orbitron'; font-size: 1.2rem; font-weight: 800; margin-top: 15px; display: block; }
+        
+        .team-img { width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--primary); margin-bottom: 15px; object-fit: cover; }
+        .role { font-family: 'Orbitron'; font-size: 0.7rem; color: var(--primary); background: rgba(0,242,255,0.1); padding: 5px 12px; border-radius: 8px; margin-top: 10px; display: inline-block; }
+
+        /* --- FORM --- */
+        input, select, textarea { 
+            width: 100%; padding: 18px; background: rgba(0,0,0,0.6); 
+            border: 1px solid var(--glass-border); border-radius: 15px; 
+            color: white; margin: 10px 0 20px; font-family: inherit;
+        }
+        input:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 15px var(--primary-glow); }
+        .btn-order { 
+            width: 100%; padding: 22px; border-radius: 15px; border: none;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white; font-family: 'Orbitron'; font-weight: 900; cursor: pointer; font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-bg">
+        <iframe src="https://www.youtube.com/embed/RiQrbSuLrsU?autoplay=1&mute=1&loop=1&playlist=RiQrbSuLrsU&controls=0&modestbranding=1" frameborder="0"></iframe>
+    </div>
+    <div class="vignette"></div>
+
+    <nav class="top-nav">
+        <button class="nav-toggle" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+        <div class="brand-logo">MIKO STORE</div>
+    </nav>
+
+    <div class="sidebar-overlay" id="overlay"></div>
+
+    <div class="sidebar" id="sidebar">
+        <a href="#home" class="nav-item active" data-target="home"><i class="fa-solid fa-house"></i> BERANDA</a>
+        <div class="nav-divider"></div>
+        <a href="#features" class="nav-item" data-target="features"><i class="fa-solid fa-bolt"></i> KEUNGGULAN</a>
+        <div class="nav-divider"></div>
+        <a href="#pricing" class="nav-item" data-target="pricing"><i class="fa-solid fa-tags"></i> DAFTAR CP</a>
+        <div class="nav-divider"></div>
+        <a href="#team" class="nav-item" data-target="team"><i class="fa-solid fa-users-gear"></i> TEAM KAMI</a>
+        <div class="nav-divider"></div>
+        <a href="#order" class="nav-item" data-target="order"><i class="fa-solid fa-cart-plus"></i> ORDER</a>
+        <div class="nav-divider"></div>
+        <a href="https://discord.gg/avbg2heNFr" target="_blank" class="nav-item" style="color:#5865F2;"><i class="fa-brands fa-discord"></i> KOMUNITAS</a>
+    </div>
+
+    <div class="container">
+        <!-- BERANDA -->
+        <section id="home" class="active">
+            <div class="glass-card" style="text-align: center;">
+                <img src="https://raw.githubusercontent.com/rcexecution447-blip/Miko-store-/refs/heads/main/standard_3-4.gif" style="width:120px; height:120px; border-radius:50%; border:3px solid var(--primary);">
+                <h1 style="font-family: 'Orbitron'; margin: 25px 0;">MIKO STORE BUILDER</h1>
+                <p style="color: var(--text-dim); font-size: 1.1rem;">Wujudkan Map Roblox Impian Anda dengan Kualitas Engine Terbaik!</p>
+                <div style="width:100%; aspect-ratio:16/9; margin-top:30px; border-radius:20px; overflow:hidden; border:1px solid var(--primary);">
+                    <iframe width="100%" height="100%" src="https://www.youtube.com/embed/9sUfyMGaeaw" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEUNGGULAN -->
+        <section id="features">
+            <h2 class="section-title">KEUNGGULAN KAMI</h2>
+            <div class="grid">
+                <div class="card-item"><i class="fa-solid fa-gauge-high fa-3x" style="color:var(--primary);"></i><h3>OPTIMALISASI TINGGI</h3><p>Map ringan, FPS tetap stabil meski dimainkan di HP spek rendah.</p></div>
+                <div class="card-item"><i class="fa-solid fa-wand-magic-sparkles fa-3x" style="color:var(--primary);"></i><h3>DETAIL PREMIUM</h3><p>Setiap sudut map dibuat dengan presisi dan estetika tinggi.</p></div>
+                <div class="card-item"><i class="fa-solid fa-shield-halved fa-3x" style="color:var(--primary);"></i><h3>ANTI BOCOK/LAG</h3><p>Script bersih tanpa virus, bebas lag, dan sangat aman.</p></div>
+                <div class="card-item"><i class="fa-solid fa-bolt-lightning fa-3x" style="color:var(--primary);"></i><h3>PROSES EXPRESS</h3><p>Pengerjaan cepat tanpa mengurangi kualitas hasil akhir.</p></div>
+                <div class="card-item"><i class="fa-solid fa-headset fa-3x" style="color:var(--primary);"></i><h3>FULL SUPPORT</h3><p>Bebas revisi dan konsultasi sampai map benar-benar siap tayang.</p></div>
+                <div class="card-item"><i class="fa-solid fa-money-bill-trend-up fa-3x" style="color:var(--primary);"></i><h3>HARGA BERSAHABAT</h3><p>Kualitas bintang 5 dengan harga yang tetap terjangkau.</p></div>
+                <div class="card-item"><i class="fa-solid fa-lightbulb fa-3x" style="color:var(--primary);"></i><h3>LIGHTING REALISTIK</h3><p>Efek pencahayaan yang memanjakan mata pemain Anda.</p></div>
+                <div class="card-item"><i class="fa-solid fa-gem fa-3x" style="color:var(--primary);"></i><h3>BRANDING EXCLUSIVE</h3><p>Memberikan identitas unik untuk game Anda agar menonjol.</p></div>
+            </div>
+        </section>
+
+        <!-- DAFTAR CP -->
+        <section id="pricing">
+            <h2 class="section-title">DAFTAR HARGA CP</h2>
+            <div class="grid">
+                <div class="card-item"><h3>4 CHECKPOINTS</h3><span class="price-tag">Rp 180.000</span></div>
+                <div class="card-item"><h3>5 CHECKPOINTS</h3><span class="price-tag">Rp 225.000</span></div>
+                <div class="card-item"><h3>6 CHECKPOINTS</h3><span class="price-tag">Rp 270.000</span></div>
+                <div class="card-item"><h3>8 CHECKPOINTS</h3><span class="price-tag">Rp 360.000</span></div>
+                <div class="card-item" style="border-color:var(--primary);"><h3>10 CHECKPOINTS</h3><span class="price-tag">Rp 450.000</span></div>
+                <div class="card-item"><h3>15 CHECKPOINTS</h3><span class="price-tag">Rp 620.000</span></div>
+                <div class="card-item" style="border-color:var(--accent);"><h3>20 CHECKPOINTS</h3><span class="price-tag">Rp 850.000</span></div>
+                <div class="card-item"><h3>30 CHECKPOINTS</h3><span class="price-tag">Rp 1.300.000</span></div>
+            </div>
+            <div class="glass-card" style="margin-top:40px; text-align:center; border:2px solid var(--accent);">
+                <h2 style="color:var(--accent); font-family:'Orbitron';">SPECIAL: CUSTOM CLUB MAP</h2>
+                <p>Pembuatan Map Nightclub, Lounge, atau Bar Mewah.</p>
+                <span class="price-tag">HARGA DISKUSI</span>
+            </div>
+        </section>
+
+        <!-- TEAM -->
+        <section id="team">
+            <h2 class="section-title">MIKO STORE TEAM</h2>
+            <div class="grid">
+                <div class="card-item">
+                    <img src="https://raw.githubusercontent.com/rcexecution447-blip/Miko-store/refs/heads/main/Screenshot_20260503-060419.jpg" class="team-img">
+                    <h4>MIKO</h4><span class="role">FOUNDER & BUILDER</span>
+                </div>
+                <div class="card-item">
+                    <img src="https://raw.githubusercontent.com/rcexecution447-blip/Miko-store/refs/heads/main/0eafc40ed479fa5fbc295636dcf3f8b43131f93a2c80d921b4f3c27f1f87ede3.gif" class="team-img">
+                    <h4>MZPHANTOM</h4><span class="role">SENIOR DEVELOPER</span>
+                </div>
+                <div class="card-item">
+                    <img src="https://raw.githubusercontent.com/rcexecution447-blip/Miko-store/refs/heads/main/Screenshot_20260503-060434.jpg" class="team-img">
+                    <h4>AKBAR</h4><span class="role">MODERATOR / DEV</span>
+                </div>
+                <div class="card-item">
+                    <img src="https://raw.githubusercontent.com/rcexecution447-blip/Miko-store/refs/heads/main/Screenshot_20260503-060459.jpg" class="team-img">
+                    <h4>AISS</h4><span class="role">MANAGEMENT</span>
+                </div>
+                <div class="card-item">
+                    <img src="https://raw.githubusercontent.com/rcexecution447-blip/Miko-store/refs/heads/main/images%20(1).jpeg" class="team-img">
+                    <h4>RIGAMII</h4><span class="role">MEMBER BUILDER</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDER -->
+        <section id="order">
+            <h2 class="section-title">PESAN SEKARANG</h2>
+            <div class="glass-card">
+                <form id="formOrder">
+                    <label>Discord Username (Wajib)</label>
+                    <input type="text" id="dsc_user" placeholder="miko_store#0000" required>
+                    
+                    <label>Pilih Paket</label>
+                    <select id="dsc_pkg">
+                        <option value="4 CP">4 Checkpoints (180k)</option>
+                        <option value="5 CP">5 Checkpoints (225k)</option>
+                        <option value="6 CP">6 Checkpoints (270k)</option>
+                        <option value="8 CP">8 Checkpoints (360k)</option>
+                        <option value="10 CP">10 Checkpoints (450k)</option>
+                        <option value="15 CP">15 Checkpoints (620k)</option>
+                        <option value="20 CP">20 Checkpoints (850k)</option>
+                        <option value="30 CP">30 Checkpoints (1.3jt)</option>
+                        <option value="Club Map">Custom Nightclub</option>
+                    </select>
+
+                    <label>Alamat Lengkap</label>
+                    <textarea id="dsc_addr" rows="3" placeholder="Masukkan alamat lengkap..." required></textarea>
+                    
+                    <button type="submit" class="btn-order">SUBMIT ORDER</button>
+                </form>
+                <p id="notifMsg" style="text-align:center; margin-top:20px; font-weight:bold;"></p>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('section');
+
+        function toggleMenu() {
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        overlay.addEventListener('click', toggleMenu);
+
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                const targetId = item.getAttribute('data-target');
+                if(!targetId) return;
+                e.preventDefault();
+                navItems.forEach(nav => nav.classList.remove('active'));
+                sections.forEach(sec => sec.classList.remove('active'));
+                item.classList.add('active');
+                document.getElementById(targetId).classList.add('active');
+                if(sidebar.classList.contains('open')) toggleMenu();
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
+        });
+
+        // WEBHOOK DISCORD KEREN
+        document.getElementById('formOrder').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const notif = document.getElementById('notifMsg');
+            notif.innerText = "Sedang Memproses Order...";
+
+            const webhookURL = "https://canary.discord.com/api/webhooks/1490783783224606922/lmwiNxoglQf8LT-avmL5qGZCLEt0G0a_12aBALRqhqLx15aV5rVpcexlZqP3rN7w9zYC";
+            const logoURL = "https://raw.githubusercontent.com/rcexecution447-blip/Miko-store-/refs/heads/main/standard_3-4.gif";
+
+            const payload = {
+                username: "Miko Store Order System",
+                avatar_url: logoURL,
+                embeds: [{
+                    title: "🚀 PESANAN BARU MASUK!",
+                    description: "Seorang pelanggan baru saja melakukan pemesanan melalui website resmi Miko Store.",
+                    color: 0x00f2ff,
+                    thumbnail: { url: logoURL },
+                    fields: [
+                        { name: "👤 Pelanggan", value: `\`${document.getElementById('dsc_user').value}\``, inline: true },
+                        { name: "📦 Paket CP", value: `\`${document.getElementById('dsc_pkg').value}\``, inline: true },
+                        { name: "📍 Lokasi/Alamat", value: `\`\`\`${document.getElementById('dsc_addr').value}\`\`\`` }
+                    ],
+                    footer: { 
+                        text: "Miko Store Official Builder | Web Order System", 
+                        icon_url: logoURL 
+                    },
+                    timestamp: new Date().toISOString()
+                }]
+            };
+
+            fetch(webhookURL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                notif.innerText = "✅ Pesanan Berhasil Dikirim Ke Discord!";
+                notif.style.color = "#00ff88";
+                this.reset();
+            }).catch(() => {
+                notif.innerText = "❌ Gagal Terhubung ke Discord.";
+                notif.style.color = "#ff0044";
+            });
+        });
+    </script>
+</body>
+</html>
